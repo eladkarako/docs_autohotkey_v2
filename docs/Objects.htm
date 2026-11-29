@@ -5,15 +5,15 @@
 <meta name="description" content="How to use objects, define new types of objects, and other details about how objects work in AutoHotkey." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="static/theme.css" rel="stylesheet" type="text/css" />
-<link href="static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="static/content.js" type="text/javascript"></script>
+<link href="static/theme.css" rel="stylesheet" />
+<link href="static/dark.css" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="static/content.js" id="content_js"></script>
 <style>
 ul.list_of_p p { margin: 0.5em 0; }
 ul.list_of_p li { margin: 1em 0; }
 </style>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>Objects</h1>
 
@@ -31,7 +31,7 @@ ul.list_of_p li { margin: 1em 0; }
 <p>See <a href="ObjList.htm">Built-in Classes</a> for a list of standard object types. There are two fundamental types:</p>
 <ul>
   <li><strong>AutoHotkey objects</strong> are instances of the <a href="lib/Object.htm">Object</a> class. These support ad hoc properties, and have methods for discovering which properties exist. <a href="lib/Array.htm">Array</a>, <a href="lib/Map.htm">Map</a> and all user defined and built-in classes are derived from Object.</li>
-  <li><strong>COM objects</strong> such as those created by <a href="lib/ComObject.htm">ComObject</a>. These are implemented by external libraries, so often differ in behaviour to AutoHotkey objects. ComObject typically represents a COM or "Automation" object implementing the <a href="https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-idispatch">IDispatch interface</a>, but is also used to <a href="lib/ComValue.htm">wrap values of specific types</a> to be passed to COM objects and functions.</li>
+  <li><strong>COM objects</strong> such as those created by <a href="lib/ComObject.htm">ComObject</a>. These are implemented by external libraries, so often differ in behavior to AutoHotkey objects. ComObject typically represents a COM or "Automation" object implementing the <a href="https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-idispatch">IDispatch interface</a>, but is also used to <a href="lib/ComValue.htm">wrap values of specific types</a> to be passed to COM objects and functions.</li>
 </ul>
 
 <h2 id="toc">Table of Contents</h2>
@@ -346,9 +346,9 @@ class NestedClass
 }
 </pre>
 <p>Nesting a class does not imply any particular relationship to the outer class. The nested class is not instantiated automatically, nor do instances of the nested class have any connection with an instance of the outer class, unless the script explicitly makes that connection.</p>
-<p>Each nested class definition produces a dynamic property with <em>get</em> and <em>call</em> accessor functions instead of a simple value property. This is to support the following behaviour (where class X contains the nested class Y):</p>
+<p>Each nested class definition produces a dynamic property with <em>get</em> and <em>call</em> accessor functions instead of a simple value property. This is to support the following behavior (where class X contains the nested class Y):</p>
 <ul>
-<li><code>X.Y()</code> does not pass X to <code>X.Y.Call</code> and ultimately <code class="no-highlight">__New</code>, which would otherwise happen because this is the normal behaviour for function objects called as methods (which is how the nested class is being used here).</li>
+<li><code>X.Y()</code> does not pass X to <code>X.Y.Call</code> and ultimately <code class="no-highlight">__New</code>, which would otherwise happen because this is the normal behavior for function objects called as methods (which is how the nested class is being used here).</li>
 <li><code>X.Y := 1</code> is an error by default (the property is read-only).</li>
 <li>Referring to or calling the class for the first time causes it to be initialized.</li>
 </ul>
@@ -570,7 +570,7 @@ c := ""             <em>; Bob is deleted...</em>
 </pre>
 <p>Temporary references returned by functions, methods or operators within an expression are released after evaluation of that expression has completed or been aborted. In the following example, the new <a href="#GMem">GMem</a> object is freed only after MsgBox has returned:</p>
 <pre>MsgBox <a href="lib/DllCall.htm">DllCall</a>("GlobalSize", "ptr", GMem(0, 20).ptr, "ptr")  <em>; 20</em></pre>
-<p class="note"><strong>Note:</strong> In this example, <code>.ptr</code> could have been omitted since the <a href="lib/DllCall.htm#ptr">Ptr</a> arg type permits objects with a Ptr property. However, the pattern shown above will work even with other property names.</p>
+<p class="note"><strong>Note:</strong> In this example, <code>.ptr</code> could have been omitted since the <a href="lib/DllCall.htm#Ptr">Ptr</a> arg type permits objects with a Ptr property. However, the pattern shown above will work even with other property names.</p>
 <p>To run code when the last reference to an object is being released, implement the <a href="#Custom_NewDelete">__Delete</a> meta-function.</p>
 <h4 id="refs-problems">Problems with Reference Counting</h4>
 <p>Relying solely on reference counting sometimes creates catch-22 situations: an object is designed to free its resources when deleted, but would only be deleted if its resources are first freed. Specifically, this occurs when those resources are other objects or functions which retain a reference to the object, often indirectly.</p>

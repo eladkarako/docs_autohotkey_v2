@@ -6,11 +6,11 @@
 <meta name="ahk:equiv-v1" content="lib/Gui.htm" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css">
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css">
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet">
+<link href="../static/dark.css" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css">
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>Gui Object</h1>
 <pre class="NoIndent">class Gui extends Object</pre>
@@ -411,6 +411,7 @@ MyGui.Opt("+Owner")  <em>; Make the GUI owned by the <a href="../Variables.htm#S
     <ul>
       <li><a href="../Program.htm#Installer_uiAccess">Running with UI access</a> prevents the <code class="no-highlight">+Parent</code> option from working on an existing window if the new parent is always-on-top and the child window is not.</li>
       <li>The <code class="no-highlight">+Parent</code> option may fail during GUI creation if the parent window is external, but may work after the GUI is created. This is due to differences in how styles are applied.</li>
+      <li>Navigating into and out of the child GUI with the Tab key requires the <code class="no-highlight">+E0x00010000</code> option (WS_EX_CONTROLPARENT).</li>
     </ul>
     <p id="Resize"><strong>Resize:</strong> Makes the window resizable and enables its maximize button in the title bar. To avoid enabling the maximize button, specify <code class="no-highlight">+Resize -MaximizeBox</code>.</p>
     <p><strong>SysMenu</strong> (present by default): Specify <code class="no-highlight">-SysMenu</code> (minus SysMenu) to omit the system menu and icon in the window's upper left corner. This will also omit the minimize, maximize, and close buttons in the title bar.</p>
@@ -1124,7 +1125,7 @@ ShowRefCycleGui(*) {
     ; reference cycle (using the same name prevents accidental capture).
     ; However, Hide() doesn't break the *other* reference cycles.</em>
     g.OnEvent("Escape", (g, *) =&gt; g.Hide())
-    <em>; Capturing the variable can work out in our favour.</em>
+    <em>; Capturing the variable can work out in our favor.</em>
     g.OnEvent("Close", (*) =&gt; g := unset)
     g.Show("w300 h200")
     <em>; __Delete is not called due to the reference cycle:

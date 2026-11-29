@@ -5,11 +5,11 @@
 <meta name="description" content="The IsSet operator and IsSetRef function return a non-zero number if the specified variable has been assigned a value." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css" />
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" />
+<link href="../static/dark.css" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>IsSet / IsSetRef</h1>
 
@@ -36,7 +36,7 @@ Boolean := <span class="func">IsSetRef</span>(&amp;Ref)</pre>
 
 <h2 id="Return_Value">Return Value</h2>
 <p>Type: <a href="../Concepts.htm#boolean">Integer (boolean)</a></p>
-<p>This function returns 1 (true) if <em>Var</em> or the variable represented by <em>Ref</em> has been assigned a value, otherwise 0 (false).</p>
+<p>The return value is 1 (true) if <em>Var</em> or the variable represented by <em>Ref</em> has been assigned a value, otherwise 0 (false).</p>
 
 <h2 id="Remarks">Remarks</h2>
 <p>Use IsSet to check a variable directly, as in <code>IsSet(MyGlobalVar)</code>.</p>

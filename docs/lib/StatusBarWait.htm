@@ -5,17 +5,17 @@
 <meta name="description" content="The StatusBarWait function waits until a window's status bar contains the specified string." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css" />
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" />
+<link href="../static/dark.css" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>StatusBarWait</h1>
 
 <p>Waits until a window's status bar contains the specified string.</p>
 
-<pre class="Syntax"><span class="func">StatusBarWait</span> <span class="optional">BarText, Timeout, Part#, WinTitle, WinText, Interval, ExcludeTitle, ExcludeText</span></pre>
+<pre class="Syntax">Boolean := <span class="func">StatusBarWait</span>(<span class="optional">BarText, Timeout, Part#, WinTitle, WinText, Interval, ExcludeTitle, ExcludeText</span>)</pre>
 <h2 id="Parameters">Parameters</h2>
 <dl>
 
@@ -91,7 +91,7 @@
 if WinExist("A")  <em>; Set the last-found window to be the active window (for use below).</em>
 {
     OrigText := StatusBarGetText()
-    StatusBarWait "^(?!^\Q" OrigText "\E$)"  <em>; This regular expression waits for any change to the text.</em>
+    StatusBarWait "^(?!\Q" OrigText "\E$)"  <em>; This regular expression waits for any change to the text.</em>
 }</pre>
 </div>
 

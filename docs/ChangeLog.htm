@@ -6,17 +6,86 @@
 <meta name="ahk:equiv-v1" content="AHKL_ChangeLog.htm" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="static/theme.css" rel="stylesheet" type="text/css" />
-<link href="static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="static/content.js" type="text/javascript"></script>
+<link href="static/theme.css" rel="stylesheet" />
+<link href="static/dark.css" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 <h1>Changes &amp; New Features</h1>
 <p><a href="v2-changes.htm">Changes from v1.1 to v2.0</a> covers the differences between v1.1 and v2.0.</p>
 <p>For full technical details of changes, refer to <a href="https://github.com/AutoHotkey/AutoHotkey">GitHub</a>.</p>
 
+<h2 id="v2.0.33">2.0.33 - November 28, 2026</h2>
+<p>Several changes have been made in an effort to reduce <a href="misc/FalsePositives.htm">malware false positives</a>.</p>
+<p>AutoHotkey executable files depend on a number of C runtime functions which were originally statically linked into each file to avoid the need to install an additional Visual C++ runtime. AutoHotkey now links to the Universal CRT instead, which is pre-installed and updated as a system component on Windows 10 and later. For Windows 7, 8 and 8.1 systems, refer to <a href="misc/FalsePositives.htm#crt">C Runtime Library</a>.</p>
+<p class="warning"><strong>Note:</strong> Windows 7, 8 and 8.1 systems require specific updates or an additional installation.</p>
+<p>The getaddrinfo function is now linked statically rather than dynamically (an obsolete SDK header had been used for pre-XP compatibility).</p>
+<p><a href="Variables.htm#IsAdmin">A_IsAdmin</a> now checks token elevation directly instead of opening the service control manager (a roundabout approach compatible with OS versions which are no longer supported).</p>
+<p>The base AutoHotkey executable file used to compile AutoHotkey_setup.exe has several features stripped out to reduce <a href="misc/FalsePositives.htm#MITRE">risk indicators</a> which might contribute to false positives, such as functions associated with keylogging, screen capture, network access, clipboard access, debugger evasion or access token manipulation.</p>
+
+<p><strong>Other changes:</strong></p>
+<p>Fixed <code>#Include *resource</code> to not query the file system.</p>
+<p>Fixed characters with ordinal values between 0xFC00 and 0xFFFF incorrectly being treated as invalid when used at the start or end of a RegEx pattern or haystack [broken by v2.0.32].</p>
+
+<h2 id="v2.0.32">2.0.32 - November 21, 2026</h2>
+<p>Fixed Hotkey On/Off/Toggle not working for AltTab hotkeys [broken by v2.0.13].</p>
+<p>Fixed undefined behavior when Format is called with specific malformed placeholders. [PR #366]</p>
+<p>Fixed crashes when matching RegEx with invalid UTF-16 at the start or end of a string or pattern.</p>
+<p>Fixed freeze when debugger client disconnects without sending <code>detach</code>/<code>stop</code>. [PR #368]</p>
+<p>Fixed debugger command <code>source</code> to stop at end of file when <code>-e</code> is omitted. [PR #368]</p>
+<p>Fixed debugger corrupting large values returned by <code>property_value</code>.</p>
+<p>Fixed hotstring S option causing the next character to be ignored (e.g. <code>:S*:a::b</code> ignored <code>*</code>).</p>
+<p>Fixed hotstrings and #Hotstring ignoring invalid options.</p>
+
+<h2 id="v2.0.31">2.0.31 - October 25, 2026</h2>
+<p>Fixed <code>a.b[c]</code> to throw when <code>a.b</code> is a method.</p>
+<p>Fixed crash when setting a breakpoint if any function has a parameter default expression and an arrow function as its first line. [PR #363 by FuPeiJiang]</p>
+
+<h2 id="v2.0.30">2.0.30 - October 9, 2026</h2>
+<p>Fixed Gui.Move moving the window incorrectly if it has an owner. [PR #359 by iPhilip]</p>
+<p>Fixed <code>a &amp; b::AltTabMenu</code> and similar crashing the program when activated [broken by v2.0.20].</p>
+
+<h2 id="v2.0.29">2.0.29 - October 3, 2026</h2>
+<p>Fixed OnMessage crashing if more than 65536 monitors are registered.</p>
+
+<h2 id="v2.0.28">2.0.28 - September 12, 2026</h2>
+<p>Fixed Gui.Move to not DPI-scale X or Y.</p>
+
+<h2 id="v2.0.27">2.0.27 - August 28, 2026</h2>
+<p>Fixed breakpoint on line containing <code>=&gt;</code> where direct parent is a block.</p>
+<p>Fixed <code>Send "{Click X Y Count}"</code> to move only once, not <em>Count</em> times.</p>
+<p>Fixed IServiceProvider interface pointer leak in ComObjQuery.</p>
+<p>Fixed setter definition to be permitted after a separate getter.</p>
+<p>Fixed Item parameter of ContextMenu event raised by a ListView's Header.</p>
+<p>Fixed class declarations to not permit a class to subclass itself.</p>
+
+<h2 id="v2.0.26">2.0.26 - May 4, 2026</h2>
+<p>Fixed ControlGetItems/ControlGetChoice not throwing for Tab controls.</p>
+<p>Fixed error reporting for ComObjArray().__Enum(), if it ever fails.</p>
+<p>Fixed <code>TraySetIcon("HBITMAP:" handle)</code> without *.</p>
+
+<h2 id="v2.0.25">2.0.25 - April 26, 2026</h2>
+<p>Fixed ByRef alias to global var becoming unset in recursive calls.</p>
+<p>Fixed error raised by Hotkey() not transferring control correctly.</p>
+
+<h2 id="v2.0.24">2.0.24 - April 19, 2026</h2>
+<p>Fixed navigation with Tab key in a Gui with a nested Gui (+Parent).</p>
+<strong>UX/Dash</strong>
+<p>Added an <a href="Program.htm#update">optional check for AutoHotkey updates</a>, disabled by default. [based on UX PR #11 by kczx3]</p>
+<p>Fixed errors being raised when arrow keys are used in the Help Files menu. [UX PR #24 by iPhilip]</p>
+<p>Fixed install-version.ahk to delete the temporary ".staging" directory after installing an upgrade.</p>
+<p>Fixed Help Files menu to be displayed at the button, not at the mouse cursor.</p>
+<p>Changed "New script" to add the file to recent files.</p>
+
+<h2 id="v2.0.23">2.0.23 - April 5, 2026</h2>
+<p>Changed how key-up events are correlated to key-down events for the purpose of determining whether to suppress key-up. A key-down with SendLevel between 1 and 7 now only correlates with a key-up of the same level. When <code>#InputLevel 1</code> is in effect, this fixes <code>Right::Send "{Right}"</code> not suppressing key-up, <code>RShift::RAlt</code> interfering with <code>RAlt::RShift</code> and vice versa. Events with SendLevel 8 and above are still grouped with non-sent events for practical reasons.</p>
+<p>Fixed <code>WinExist("A",,,"B")</code> to not exclude windows which have no controls.</p>
+<p>Fixed custom combo hotkeys with neutral modifiers (e.g. <code>Alt &amp; Esc::</code>) [broken by v2.0.22].</p>
+<p>Fixed key-up hotkeys to fire consistently when the key is used as both a prefix and a suffix (e.g. <code>a &amp; b::</code>, <code>b &amp; a::</code> and <code>a up::</code>).</p>
+<p>Fixed timers interrupting MsgBox after the timeout starts but before the window is shown, such as if <code>SetTimer(MsgBox, -10)</code> is used immediately before <code>MsgBox(1,,"T1")</code>.</p>
+
 <h2 id="v2.0.22">2.0.22 - March 22, 2026</h2>
-<p>Removed the undocumented effect that a hotkey with the &lt;/&gt; prefix had on the corresponding modifier key; e.g. <code>&lt;^a::</code> causing <code>LCtrl::</code> to fire on release, inconsistent with the <a href="KeyList.htm#modifier">documentation</a>. Always firing on press provides greater consistency and flexibility. The modifier key itself was suppressed since v2.0.20. Neutral modifiers such as <code>Ctrl::</code> always fire on release, and similar behaviour can be implemented with <a href="Variables.htm#PriorKey">A_PriorKey</a> and <code>~LCtrl up::</code>.</p>
+<p>Removed the undocumented effect that a hotkey with the &lt;/&gt; prefix had on the corresponding modifier key; e.g. <code>&lt;^a::</code> causing <code>LCtrl::</code> to fire on release, inconsistent with the <a href="KeyList.htm#modifier">documentation</a>. Always firing on press provides greater consistency and flexibility. The modifier key itself was suppressed since v2.0.20. Neutral modifiers such as <code>Ctrl::</code> always fire on release, and similar behavior can be implemented with <a href="Variables.htm#PriorKey">A_PriorKey</a> and <code>~LCtrl up::</code>.</p>
 <p>Changed error dialogs to use msftedit.dll instead of riched20.dll to fix the following issues:</p>
 <ul>
   <li>Hanging when inspected by UI Automation.</li>
@@ -27,7 +96,7 @@
 <p>Fixed detection of <code>DllCall(... "str",&amp;var:={} ...)</code> as an error.</p>
 <p>Fixed <code>CapsLock::</code> to suppress even if CapsLock is used as a prefix key.</p>
 <p>Fixed neutral Ctrl/Alt/Shift hotkeys to not suppress the key [broken by v2.0.20].</p>
-<p>Fixed fire-on-release behaviour of neutral Ctrl/Alt/Shift hotkeys when a key-up variant is turned on but disabled by #HotIf.</p>
+<p>Fixed fire-on-release behavior of neutral Ctrl/Alt/Shift hotkeys when a key-up variant is turned on but disabled by #HotIf.</p>
 <p>Fixed <code>CapsLock &amp; 1::</code> to revert CapsLock state even if another prefix key is pressed before CapsLock is released.</p>
 <p>Fixed L/R modifier key-up not being suppressed in some cases where key-down was suppressed.</p>
 <p>Fixed L/R modifier key-up to be passed through if <code class="no-highlight">~</code> is used even if key-down was suppressed.</p>
@@ -41,7 +110,7 @@
 <p>Fixed StrGet crashing when given an address and not a length. (Broken by v2.0.20)</p>
 
 <h2 id="v2.0.20">2.0.20 - February 8, 2026</h2>
-<p>Fixed potential undefined behaviour in message callbacks during script termination.</p>
+<p>Fixed potential undefined behavior in message callbacks during script termination.</p>
 <p>Fixed Run not closing the process handle.</p>
 <p>Fixed GuiFromHwnd crashing if passed another script's GUI window HWND.</p>
 <p>Fixed leading space in <code>For( a in b )</code> incorrectly raising an error.</p>
@@ -91,7 +160,7 @@
 <p>Fixed the increment/decrement operators to throw UnsetError if the var is unset, not TypeError.</p>
 <p>Fixed OwnProps to assign the property name safely in cases where a property deletes itself.</p>
 <p>Fixed breakpoints to work in arrow functions under a control flow statement without a block.</p>
-<p>Fixed debugger to break at the line of the call when stepping out of a function. (This behaviour was added in Revision 31 and broken by v1.1.30.00.)</p>
+<p>Fixed debugger to break at the line of the call when stepping out of a function. (This behavior was added in Revision 31 and broken by v1.1.30.00.)</p>
 <p>Stepping out of a function which was called as a new thread now breaks at the line which was interrupted, instead of waiting until the next line is reached.</p>
 <p>Fixed debugger to not delete temporary breakpoints which are ignored while evaluating DBGp property_get or context_get.</p>
 
@@ -157,7 +226,7 @@
 <p>Fixed key-up hotkeys not firing if the key repeats after modifiers change. For example, <code>F1::Send "{Ctrl down}"</code> should allow <code>F1 up::</code> to execute when the key is released even though Ctrl is down, but was not allowing it after key-repeat occurs.</p>
 <p>Fixed an error message to refer to #HotIf rather than #IfWin. [PR #327]</p>
 <p>Fixed OwnProps erroneously skipping properties with optional parameters.</p>
-<p>Fixed inconsistent behaviour of cloned dynamic properties.</p>
+<p>Fixed inconsistent behavior of cloned dynamic properties.</p>
 <ul>
   <li>OwnProps not skipping cloned properties which require parameters.</li>
   <li>Parameters not being passed recursively to parameterless properties (i.e. to allow <code>a.b[c]</code> to evaluate as <code>(a.b)[c]</code>).</li>
@@ -252,7 +321,7 @@
 <p>Fixed errors thrown by a ComObject wrapper not being propagated correctly if it is called via an object/COM.</p>
 <p>Fixed the Hotkey GUI control to allow setting the symbols <code class="no-highlight">^</code>, <code class="no-highlight">!</code> and <code class="no-highlight">+</code> as hotkeys.</p>
 <p>Fixed the Hotkey control to include modifiers when its value is set to a symbol.</p>
-<p>Fixed potential misbehaviour of InputHook.KeyOpt() with single chars.</p>
+<p>Fixed potential misbehavior of InputHook.KeyOpt() with single chars.</p>
 <ul>
 <li>Option removal potentially not affecting the corresponding SC.</li>
 <li>Options potentially also being applied to sc000.</li>
@@ -286,7 +355,7 @@
 <p>Fixed SetFont to permit leading spaces in the Options parameter.</p>
 <p>Fixed sending of <code class="no-highlight">{ASC nnnn}</code>.</p>
 <p>Fixed <code>a.base := a</code> to throw an error.</p>
-<p>Fixed <code>x.y := unset</code> causing crashes or undefined behaviour.</p>
+<p>Fixed <code>x.y := unset</code> causing crashes or undefined behavior.</p>
 <p>Fixed GuiControl.Move() to be relative to the GUI's client area even when the GUI is not its parent.</p>
 <p>Fixed Menu Add overwriting items which were appended by Menu Insert.</p>
 <strong>Launcher</strong>
@@ -310,7 +379,7 @@
 <p>Fixed Up/Down key handling in the Launch Config GUI.</p>
 
 <h2 id="v2.0.2">2.0.2 - January 2, 2023</h2>
-<p>Fixed Short DllCall arg type and undefined behaviour for invalid types.</p>
+<p>Fixed Short DllCall arg type and undefined behavior for invalid types.</p>
 <p>Fixed (non-string) file version number for AutoHotkey binaries.</p>
 <p>Fixed parameter type errors to show the correct parameter number.</p>
 
